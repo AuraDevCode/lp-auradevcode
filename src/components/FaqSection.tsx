@@ -9,7 +9,7 @@ export const faqs = [
   {
     question: "Quanto custa um projeto?",
     answer:
-      "Depende do escopo. Depois de uma conversa sem custo, você recebe uma proposta por escrito com o que será entregue, o prazo e o valor de cada etapa.",
+      "Depende do escopo. O que mais muda o valor: o número de telas e fluxos, as integrações (WhatsApp, pagamentos, Google Calendar), se o app será publicado na Play Store e se há dados a migrar de um sistema antigo. Depois de uma conversa sem custo, você recebe uma proposta por escrito com o que será entregue, o prazo e o valor de cada etapa.",
   },
   {
     question: "Quanto tempo leva?",

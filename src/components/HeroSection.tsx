@@ -15,7 +15,7 @@ const HeroSection = () => {
             Sistemas web e apps Android feitos para o jeito que sua empresa trabalha
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl">
-            Criamos sistemas, apps e automações sob medida, do levantamento à publicação na loja. De Aracaju para
+            Criamos sistemas, apps e automações sob medida, do levantamento à publicação na Play Store. De Aracaju para
             empresas de todo o Brasil.
           </p>
 
@@ -44,11 +44,6 @@ const HeroSection = () => {
 
         <div className="lg:col-span-6">
           <figure className="rounded-lg border border-border bg-card overflow-hidden">
-            <div className="flex items-center gap-1.5 px-4 h-9 border-b border-border" aria-hidden="true">
-              <span className="w-2.5 h-2.5 rounded-full bg-border" />
-              <span className="w-2.5 h-2.5 rounded-full bg-border" />
-              <span className="w-2.5 h-2.5 rounded-full bg-border" />
-            </div>
             <img
               src={minhaObra.cover}
               alt="Arte do app Minha Obra, de gestão de obras e reformas"

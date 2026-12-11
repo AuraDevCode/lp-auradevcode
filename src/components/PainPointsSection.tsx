@@ -31,7 +31,7 @@ const PainPointsSection = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mb-10 md:mb-14">
           <h2 className="text-3xl md:text-4xl mb-4">O que está te travando?</h2>
-          <p className="text-muted-foreground text-lg">Sinais de que um sistema sob medida já se paga.</p>
+          <p className="text-muted-foreground text-lg">Três situações em que vale trocar a planilha por um sistema.</p>
         </div>
 
         <ol className="grid md:grid-cols-3 md:divide-x divide-y md:divide-y-0 divide-border border-y border-border">

@@ -22,8 +22,8 @@ const SolutionSection = () => {
         <div>
           <h2 className="text-3xl md:text-4xl mb-6">Software feito a partir do seu processo</h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Na {siteConfig.company.name}, o sistema nasce do seu processo, não de um modelo pronto. Entendemos como
-            sua empresa funciona e entregamos software que as pessoas usam de verdade.
+            Cada sistema da {siteConfig.company.name} começa pelo jeito que sua equipe já trabalha. No Minha Obra, por
+            exemplo, as notas fiscais são lidas por OCR e os gastos da obra ficam em um só lugar.
           </p>
         </div>
         <ul className="divide-y divide-border border-y border-border self-start">
