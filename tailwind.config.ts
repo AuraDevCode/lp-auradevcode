@@ -7,15 +7,15 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: "1.5rem",
       screens: {
         "2xl": "1400px",
       },
     },
     extend: {
       fontFamily: {
-        sans: ['Montserrat', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['Inter Variable', 'system-ui', 'sans-serif'],
+        display: ['Sora Variable', 'Inter Variable', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -61,19 +61,7 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        // Aura Dev Custom Colors
-        aura: {
-          purple: "hsl(var(--aura-purple))",
-          "purple-glow": "hsl(var(--aura-purple-glow))",
-        },
-        neon: {
-          green: "hsl(var(--neon-green))",
-          "green-glow": "hsl(var(--neon-green-glow))",
-        },
-        digital: {
-          cyan: "hsl(var(--digital-cyan))",
-          "cyan-glow": "hsl(var(--digital-cyan-glow))",
-        },
+        status: "hsl(var(--status))",
         surface: {
           DEFAULT: "hsl(var(--surface))",
           hover: "hsl(var(--surface-hover))",
@@ -93,30 +81,15 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "pulse-glow": {
-          "0%, 100%": { opacity: "0.4", transform: "scale(1)" },
-          "50%": { opacity: "0.8", transform: "scale(1.05)" },
-        },
-        "float": {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" },
-        },
         "fade-up": {
-          from: { opacity: "0", transform: "translateY(30px)" },
+          from: { opacity: "0", transform: "translateY(16px)" },
           to: { opacity: "1", transform: "translateY(0)" },
-        },
-        "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(var(--aura-purple) / 0.3)" },
-          "50%": { boxShadow: "0 0 40px hsl(var(--aura-purple) / 0.6)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "pulse-glow": "pulse-glow 3s ease-in-out infinite",
-        "float": "float 6s ease-in-out infinite",
-        "fade-up": "fade-up 0.8s ease-out forwards",
-        "glow-pulse": "glow-pulse 2s ease-in-out infinite",
+        "fade-up": "fade-up 0.6s ease-out both",
       },
     },
   },

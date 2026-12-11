@@ -1,60 +1,57 @@
-import { AlertTriangle, Clock, Code2, Palette } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const painPoints = [
   {
-    icon: Clock,
     title: "Planilhas e retrabalho",
-    description: "Informação espalhada em planilhas, papel e WhatsApp. O mesmo dado é digitado várias vezes e algo sempre se perde.",
-    color: "text-destructive",
-    glowClass: "hover:border-destructive/50 hover:shadow-[0_0_40px_hsl(0_84%_60%/0.3)]",
+    description:
+      "Informação espalhada em planilhas, papel e WhatsApp. O mesmo dado é digitado várias vezes e algo sempre se perde.",
+    delivery:
+      "Um sistema único para o seu processo. Exemplo: o Minha Obra reúne etapas, gastos, compras e fornecedores de uma obra, com leitura de notas por OCR.",
+    project: { label: "Ver o Minha Obra", href: "/portfolio" },
   },
   {
-    icon: Code2,
     title: "Sistema difícil de mudar",
     description: "O sistema atual é antigo e cada ajuste demora semanas, ou ninguém mais sabe como ele funciona.",
-    color: "text-yellow-500",
-    glowClass: "hover:border-yellow-500/50 hover:shadow-[0_0_40px_hsl(45_100%_50%/0.3)]",
+    delivery:
+      "Um sistema web novo, com código organizado e entregue a você, que evolui em entregas semanais em vez de ajustes que levam semanas.",
+    project: null,
   },
   {
-    icon: Palette,
     title: "Atendimento que não escala",
     description: "O WhatsApp lota, agendamentos e cobranças são feitos à mão e o cliente espera mais do que deveria.",
-    color: "text-orange-500",
-    glowClass: "hover:border-orange-500/50 hover:shadow-[0_0_40px_hsl(25_100%_50%/0.3)]",
+    delivery:
+      "Agenda, portal do cliente e cobranças integrados ao WhatsApp. É o que o Kalenda, nosso sistema de agendamento em desenvolvimento, faz.",
+    project: { label: "Ver o Kalenda", href: "/portfolio" },
   },
 ];
 
 const PainPointsSection = () => {
   return (
-    <section className="py-24 relative">
+    <section className="py-14 md:py-24 border-t border-border">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-destructive/30 bg-destructive/5 mb-6">
-            <AlertTriangle className="w-4 h-4 text-destructive" />
-            <span className="text-sm font-mono text-destructive">Problemas Comuns</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            O que está <span className="text-destructive">te travando</span>?
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Sinais de que um sistema sob medida já se paga.
-          </p>
+        <div className="max-w-2xl mb-10 md:mb-14">
+          <h2 className="text-3xl md:text-4xl mb-4">O que está te travando?</h2>
+          <p className="text-muted-foreground text-lg">Sinais de que um sistema sob medida já se paga.</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <ol className="grid md:grid-cols-3 md:divide-x divide-y md:divide-y-0 divide-border border-y border-border">
           {painPoints.map((point, index) => (
-            <div
-              key={index}
-              className={`aura-card group cursor-default ${point.glowClass}`}
-            >
-              <div className={`w-14 h-14 rounded-xl bg-card flex items-center justify-center mb-5 border border-border group-hover:border-current transition-colors ${point.color}`}>
-                <point.icon className={`w-7 h-7 ${point.color}`} />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">{point.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{point.description}</p>
-            </div>
+            <li key={point.title} className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0">
+              <span className="font-display text-sm text-muted-foreground">0{index + 1}</span>
+              <h3 className="text-xl mt-3 mb-3">{point.title}</h3>
+              <p className="text-muted-foreground leading-relaxed mb-4">{point.description}</p>
+              <p className="text-foreground/90 leading-relaxed">{point.delivery}</p>
+              {point.project && (
+                <Link
+                  to={point.project.href}
+                  className="touch-target mt-2 text-primary underline underline-offset-4 hover:text-foreground"
+                >
+                  {point.project.label} →
+                </Link>
+              )}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

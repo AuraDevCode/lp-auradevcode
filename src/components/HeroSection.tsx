@@ -1,83 +1,69 @@
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "./ui/button";
-import auraLogo from "@/assets/aura-logo.png";
 import { getWhatsappLink, siteConfig, whatsappMessages } from "@/config/site";
+import { products } from "@/data/projects";
 
 const whatsappLink = getWhatsappLink(whatsappMessages.startProject);
+const minhaObra = products[0];
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden cyber-grid">
-      {/* Animated background glows */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-aura-purple/20 rounded-full blur-[120px] animate-pulse-glow" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-digital-cyan/15 rounded-full blur-[100px] animate-pulse-glow" style={{ animationDelay: "1s" }} />
-        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-neon-green/10 rounded-full blur-[80px] animate-pulse-glow" style={{ animationDelay: "2s" }} />
-      </div>
+    <section className="pt-28 pb-14 md:pt-36 md:pb-24">
+      <div className="container mx-auto px-6 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="lg:col-span-6 animate-fade-up">
+          <h1 className="text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.1] font-semibold mb-6">
+            Sistemas web e apps Android feitos para o jeito que sua empresa trabalha
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl">
+            Criamos sistemas, apps e automações sob medida, do levantamento à publicação na loja. De Aracaju para
+            empresas de todo o Brasil.
+          </p>
 
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 text-center">
-        {/* Logo animation */}
-        <div className="mb-8 animate-fade-up">
-          <img 
-            src={auraLogo} 
-            alt={`${siteConfig.company.name} Logo`} 
-            className="w-24 h-24 md:w-32 md:h-32 mx-auto object-contain animate-float"
-          />
-        </div>
-
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-8 animate-fade-up">
-          <Sparkles className="w-4 h-4 text-primary" />
-          <span className="text-sm font-mono text-primary">Sistemas · Apps · IA</span>
-        </div>
-
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-fade-up" style={{ animationDelay: "0.1s" }}>
-          <span className="text-foreground">Sistemas, apps e </span>
-          <span className="text-gradient-aura">automação com IA</span>
-          <br />
-          <span className="text-foreground">para o seu </span>
-          <span className="text-gradient-neon">negócio</span>
-        </h1>
-
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-up" style={{ animationDelay: "0.2s" }}>
-          Do levantamento ao app publicado na loja. Desenvolvimento sob medida em
-          <span className="text-digital-cyan font-medium"> web</span>,
-          <span className="text-primary font-medium"> Android</span> e
-          <span className="text-neon-green font-medium"> inteligência artificial</span>.
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up" style={{ animationDelay: "0.3s" }}>
-          <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-            <Button className="neon-button px-8 py-6 text-lg rounded-lg">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="solid-button inline-flex items-center justify-center rounded-md min-h-[52px] px-7 text-base"
+            >
               Falar no WhatsApp
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </a>
-          <Link to={siteConfig.links.portfolio}>
-            <Button variant="outline" className="px-8 py-6 text-lg rounded-lg border-border hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 w-full">
-              Ver projetos
-            </Button>
-          </Link>
+              <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
+            </a>
+            <Link
+              to={siteConfig.links.portfolio}
+              className="inline-flex items-center min-h-[44px] text-foreground underline underline-offset-4 decoration-border hover:decoration-primary"
+            >
+              Ver projetos →
+            </Link>
+          </div>
+
+          <p className="mt-8 text-sm text-muted-foreground">
+            Em produção: {minhaObra.title} (publicado na Google Play), AuraQuiz e AuraEdu.
+          </p>
         </div>
 
-        {/* Stats */}
-        <div className="mt-20 grid grid-cols-2 md:grid-cols-3 gap-8 max-w-3xl mx-auto animate-fade-up" style={{ animationDelay: "0.4s" }}>
-          {[
-            { value: "10+", label: "Projetos no ar" },
-            { value: "3", label: "Apps Android" },
-            { value: "1 dia útil", label: "Para responder" },
-          ].map((stat, index) => (
-            <div key={index} className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-gradient-aura">{stat.value}</div>
-              <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
+        <div className="lg:col-span-6">
+          <figure className="rounded-lg border border-border bg-card overflow-hidden">
+            <div className="flex items-center gap-1.5 px-4 h-9 border-b border-border" aria-hidden="true">
+              <span className="w-2.5 h-2.5 rounded-full bg-border" />
+              <span className="w-2.5 h-2.5 rounded-full bg-border" />
+              <span className="w-2.5 h-2.5 rounded-full bg-border" />
             </div>
-          ))}
+            <img
+              src={minhaObra.cover}
+              alt="Arte do app Minha Obra, de gestão de obras e reformas"
+              width={minhaObra.coverSize.width}
+              height={minhaObra.coverSize.height}
+              {...({ fetchpriority: "high" } as object)}
+              decoding="async"
+              className="w-full h-auto block"
+            />
+            <figcaption className="px-4 py-3 text-sm text-muted-foreground border-t border-border">
+              Minha Obra · {minhaObra.status}
+            </figcaption>
+          </figure>
         </div>
       </div>
-
-      {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 };

@@ -1,4 +1,3 @@
-import { HelpCircle } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -6,7 +5,7 @@ import {
   AccordionTrigger,
 } from "./ui/accordion";
 
-const faqs = [
+export const faqs = [
   {
     question: "Quanto custa um projeto?",
     answer:
@@ -36,22 +35,14 @@ const faqs = [
 
 const FaqSection = () => {
   return (
-    <section className="py-24 relative">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-digital-cyan/30 bg-digital-cyan/5 mb-6">
-            <HelpCircle className="w-4 h-4 text-digital-cyan" />
-            <span className="text-sm font-mono text-digital-cyan">Perguntas frequentes</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            Antes de <span className="text-gradient-aura">começar</span>
-          </h2>
-        </div>
+    <section className="py-14 md:py-24 border-t border-border">
+      <div className="container mx-auto px-6 grid lg:grid-cols-12 gap-8 lg:gap-16">
+        <h2 className="lg:col-span-4 text-3xl md:text-4xl">Antes de começar</h2>
 
-        <Accordion type="single" collapsible className="max-w-3xl mx-auto">
+        <Accordion type="single" collapsible className="lg:col-span-8">
           {faqs.map((faq, index) => (
             <AccordionItem key={index} value={`faq-${index}`} className="border-border">
-              <AccordionTrigger className="text-left text-lg hover:text-primary">
+              <AccordionTrigger className="text-left text-lg hover:text-primary hover:no-underline min-h-[48px]">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground text-base leading-relaxed">

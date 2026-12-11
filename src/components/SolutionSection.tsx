@@ -1,63 +1,39 @@
-import { Zap, Shield, Rocket } from "lucide-react";
 import { siteConfig } from "@/config/site";
+
+const items = [
+  {
+    title: "Dados protegidos",
+    description: "Revisão de código, testes nas partes críticas e tratamento de dados conforme a LGPD.",
+  },
+  {
+    title: "Funciona no celular e no computador",
+    description: "Telas simples de usar, inclusive offline quando faz sentido, como no app Minha Obra.",
+  },
+  {
+    title: "Pronto para receber novas funções",
+    description: "Arquitetura organizada para acrescentar módulos sem refazer o que já funciona.",
+  },
+];
 
 const SolutionSection = () => {
   return (
-    <section className="py-24 relative overflow-hidden">
-      {/* Background aura effect */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-aura-purple/10 rounded-full blur-[150px] animate-pulse-glow" />
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-6">
-            <Zap className="w-4 h-4 text-primary" />
-            <span className="text-sm font-mono text-primary">A Solução</span>
-          </div>
-
-          <h2 className="text-4xl md:text-6xl font-bold mb-6">
-            Uma <span className="text-gradient-aura">aura de inteligência</span>
-            <br />envolvendo seu software
-          </h2>
-
-          <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Na {siteConfig.company.name}, o sistema nasce do seu processo, não de um modelo pronto.
-            Entendemos como sua empresa funciona e entregamos
-            <span className="text-foreground font-medium"> software que as pessoas usam de verdade</span>.
+    <section className="py-14 md:py-24 border-t border-border bg-card/40">
+      <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-10 lg:gap-20">
+        <div>
+          <h2 className="text-3xl md:text-4xl mb-6">Software feito a partir do seu processo</h2>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Na {siteConfig.company.name}, o sistema nasce do seu processo, não de um modelo pronto. Entendemos como
+            sua empresa funciona e entregamos software que as pessoas usam de verdade.
           </p>
-
-          <div className="grid md:grid-cols-3 gap-8 mt-16">
-            {[
-              {
-                icon: Shield,
-                title: "Seguro e bem feito",
-                description: "Revisão de código, testes nas partes críticas e dados protegidos conforme a LGPD.",
-                color: "text-digital-cyan",
-              },
-              {
-                icon: Zap,
-                title: "Rápido de usar",
-                description: "Telas simples, que funcionam bem no celular e no computador, inclusive offline quando faz sentido.",
-                color: "text-neon-green",
-              },
-              {
-                icon: Rocket,
-                title: "Pronto para crescer",
-                description: "Arquitetura organizada para receber novas funções sem refazer tudo do zero.",
-                color: "text-primary",
-              },
-            ].map((item, index) => (
-              <div key={index} className="text-center group">
-                <div className={`w-16 h-16 rounded-2xl bg-card border border-border mx-auto mb-5 flex items-center justify-center transition-all duration-300 group-hover:border-glow-purple animate-glow-pulse`}>
-                  <item.icon className={`w-8 h-8 ${item.color}`} />
-                </div>
-                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                <p className="text-muted-foreground">{item.description}</p>
-              </div>
-            ))}
-          </div>
         </div>
+        <ul className="divide-y divide-border border-y border-border self-start">
+          {items.map((item) => (
+            <li key={item.title} className="py-6">
+              <h3 className="text-lg mb-1">{item.title}</h3>
+              <p className="text-muted-foreground">{item.description}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

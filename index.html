@@ -5,38 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aura Dev | Sistemas web, apps e automação com IA</title>
     <meta name="description" content="Sistemas web sob medida, apps Android e automação com inteligência artificial. Do levantamento ao app publicado na loja. Aracaju/SE, atendimento em todo o Brasil." />
-    <meta name="keywords" content="desenvolvimento de sistemas, sistema sob medida, app android, automação com IA, Laravel, React, Aracaju, Sergipe" />
     <meta name="author" content="Aura Dev" />
+    <meta name="theme-color" content="#111214" />
     <link rel="canonical" href="https://auradevcode.com.br/" />
 
+    <meta property="og:site_name" content="Aura Dev" />
     <meta property="og:title" content="Aura Dev | Sistemas web, apps e automação com IA" />
     <meta property="og:description" content="Do levantamento ao app publicado na loja. Sistemas web, apps Android e automação com IA." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://auradevcode.com.br/" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:image" content="https://auradevcode.com.br/aura-logo.png" />
+    <meta property="og:image" content="https://auradevcode.com.br/og-home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aura Dev: sistemas web e apps Android sob medida" />
 
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/png" href="/aura-logo.png" />
-    <link rel="apple-touch-icon" href="/aura-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aura Dev | Sistemas web, apps e automação com IA" />
+    <meta name="twitter:description" content="Do levantamento ao app publicado na loja. Sistemas web, apps Android e automação com IA." />
+    <meta name="twitter:image" content="https://auradevcode.com.br/og-home.jpg" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Aura Dev",
-        "url": "https://auradevcode.com.br/",
-        "logo": "https://auradevcode.com.br/aura-logo.png",
-        "email": "contato.auradev@gmail.com",
-        "areaServed": "BR",
-        "address": { "@type": "PostalAddress", "addressLocality": "Aracaju", "addressRegion": "SE", "addressCountry": "BR" },
-        "sameAs": ["https://instagram.com/auradev.io"]
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://auradevcode.com.br/#organization",
+            "name": "Aura Dev",
+            "url": "https://auradevcode.com.br/",
+            "logo": "https://auradevcode.com.br/aura-logo.png",
+            "email": "contato.auradev@gmail.com",
+            "telephone": "+55 79 99686-7342",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "telephone": "+55 79 99686-7342",
+              "email": "contato.auradev@gmail.com",
+              "areaServed": "BR",
+              "availableLanguage": "pt-BR"
+            },
+            "sameAs": ["https://instagram.com/auradev.io"]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://auradevcode.com.br/#service",
+            "name": "Aura Dev",
+            "url": "https://auradevcode.com.br/",
+            "image": "https://auradevcode.com.br/og-home.jpg",
+            "telephone": "+55 79 99686-7342",
+            "email": "contato.auradev@gmail.com",
+            "description": "Sistemas web sob medida, apps Android e automação com IA.",
+            "address": { "@type": "PostalAddress", "addressLocality": "Aracaju", "addressRegion": "SE", "addressCountry": "BR" },
+            "areaServed": { "@type": "Country", "name": "Brasil" },
+            "parentOrganization": { "@id": "https://auradevcode.com.br/#organization" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://auradevcode.com.br/#website",
+            "name": "Aura Dev",
+            "url": "https://auradevcode.com.br/",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://auradevcode.com.br/#organization" }
+          }
+        ]
       }
     </script>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root"><!--PRERENDER_ROOT--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

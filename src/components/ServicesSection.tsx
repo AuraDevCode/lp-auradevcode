@@ -1,110 +1,83 @@
-import { Globe, Smartphone, Bot, Plug, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { getWhatsappLink, whatsappMessages } from "@/config/site";
 
 const services = [
   {
-    icon: Globe,
+    id: "servico-sistemas-web",
     title: "Sistemas web sob medida",
     description: "ERP, CRM, painéis e portais do cliente feitos para o seu processo, acessíveis de qualquer lugar.",
     tags: ["PHP", "Laravel", "React", "MySQL"],
-    color: "digital-cyan",
+    message: whatsappMessages.service.sistemas,
   },
   {
-    icon: Smartphone,
+    id: "servico-apps",
     title: "Apps Android e web",
     description: "Apps nativos em Kotlin ou híbridos com Capacitor, com publicação na Play Store inclusa.",
     tags: ["Kotlin", "Capacitor", "Play Store"],
-    color: "neon-green",
+    message: whatsappMessages.service.apps,
   },
   {
-    icon: Bot,
+    id: "servico-automacao",
     title: "Automação com IA",
     description: "Leitura de documentos (OCR), resumos, classificação, chatbots e agentes integrados ao seu sistema.",
     tags: ["OpenAI", "Gemini", "OCR"],
-    color: "aura-purple",
+    message: whatsappMessages.service.automacao,
   },
   {
-    icon: Plug,
+    id: "servico-integracoes",
     title: "Integrações e APIs",
     description: "WhatsApp, pagamentos, Google Calendar, webhooks e APIs para conectar os sistemas que você já usa.",
     tags: ["WhatsApp", "Asaas", "Webhooks"],
-    color: "primary",
+    message: whatsappMessages.service.integracoes,
   },
 ];
 
-const colorMap: Record<string, { border: string; bg: string; text: string; glow: string }> = {
-  "digital-cyan": {
-    border: "group-hover:border-digital-cyan/50",
-    bg: "bg-digital-cyan/10",
-    text: "text-digital-cyan",
-    glow: "group-hover:shadow-[0_0_50px_hsl(180_100%_50%/0.3)]",
-  },
-  "neon-green": {
-    border: "group-hover:border-neon-green/50",
-    bg: "bg-neon-green/10",
-    text: "text-neon-green",
-    glow: "group-hover:shadow-[0_0_50px_hsl(110_100%_54%/0.3)]",
-  },
-  "aura-purple": {
-    border: "group-hover:border-aura-purple/50",
-    bg: "bg-aura-purple/10",
-    text: "text-aura-purple",
-    glow: "group-hover:shadow-[0_0_50px_hsl(271_76%_53%/0.3)]",
-  },
-  "primary": {
-    border: "group-hover:border-primary/50",
-    bg: "bg-primary/10",
-    text: "text-primary",
-    glow: "group-hover:shadow-[0_0_50px_hsl(271_76%_53%/0.3)]",
-  },
-};
-
 const ServicesSection = () => {
   return (
-    <section className="py-24 relative cyber-grid">
+    <section className="py-14 md:py-24 border-t border-border">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-digital-cyan/30 bg-digital-cyan/5 mb-6">
-            <span className="text-sm font-mono text-digital-cyan">// Serviços</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Do <span className="text-gradient-neon">conceito</span> à{" "}
-            <span className="text-gradient-aura">produção</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+        <div className="max-w-2xl mb-10 md:mb-14">
+          <h2 className="text-3xl md:text-4xl mb-4">O que a gente desenvolve</h2>
+          <p className="text-muted-foreground text-lg">
             Do primeiro rascunho ao sistema rodando, com suporte depois da entrega.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {services.map((service, index) => {
-            const colors = colorMap[service.color];
-            return (
-              <div
-                key={index}
-                className={`aura-card group cursor-pointer ${colors.border} ${colors.glow} transition-all duration-300`}
+        <ul className="border-t border-border">
+          {services.map((service) => (
+            <li key={service.id} id={service.id} className="scroll-mt-24 border-b border-border">
+              <a
+                href={getWhatsappLink(service.message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${service.title}: conversar no WhatsApp (abre em nova aba)`}
+                className="group grid md:grid-cols-12 gap-3 md:gap-8 py-7 md:py-9 hover:bg-card/60 transition-colors md:px-4 md:-mx-4 rounded-md"
               >
-                <div className="flex items-start justify-between mb-5">
-                  <div className={`w-12 h-12 rounded-xl ${colors.bg} flex items-center justify-center`}>
-                    <service.icon className={`w-6 h-6 ${colors.text}`} />
-                  </div>
-                  <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
+                <h3 className="md:col-span-4 text-xl md:text-2xl flex items-start justify-between gap-4">
+                  {service.title}
+                  <ArrowUpRight
+                    className="w-5 h-5 mt-1 shrink-0 text-muted-foreground group-hover:text-primary md:hidden"
+                    aria-hidden="true"
+                  />
+                </h3>
+                <div className="md:col-span-7">
+                  <p className="text-muted-foreground leading-relaxed mb-4">{service.description}</p>
+                  <ul className="flex flex-wrap gap-2" aria-label="Tecnologias">
+                    {service.tags.map((tag) => (
+                      <li key={tag} className="px-3 py-1 text-sm rounded-full border border-border text-muted-foreground">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-2xl font-semibold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground mb-5 leading-relaxed">{service.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {service.tags.map((tag, tagIndex) => (
-                    <span
-                      key={tagIndex}
-                      className="px-3 py-1 text-xs font-mono rounded-full bg-muted text-muted-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                <ArrowUpRight
+                  className="hidden md:block md:col-span-1 w-5 h-5 mt-2 justify-self-end text-muted-foreground group-hover:text-primary transition-colors"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

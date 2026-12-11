@@ -1,23 +1,20 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { useSeo } from "@/lib/seo";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
+  useSeo({ title: "Página não encontrada | Aura Dev", description: "A página que você procura não existe.", path: null });
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
+    <main id="conteudo" className="flex min-h-screen items-center justify-center bg-background px-6">
       <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
+        <p className="font-display text-6xl mb-4">404</p>
+        <h1 className="text-2xl mb-4">Página não encontrada</h1>
+        <p className="text-muted-foreground mb-8">O endereço pode ter mudado ou não existe mais.</p>
+        <Link to="/" className="solid-button inline-flex items-center rounded-md min-h-[48px] px-6">
+          Voltar para o início
+        </Link>
       </div>
-    </div>
+    </main>
   );
 };
 
