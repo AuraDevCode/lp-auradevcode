@@ -8,6 +8,7 @@ import AboutSection from "@/components/AboutSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
 import { useSeo } from "@/lib/seo";
+import FactsStrip from "@/components/FactsStrip";
 import FooterSection from "@/components/FooterSection";
 
 const Index = () => {
@@ -22,6 +23,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <main id="conteudo">
         <HeroSection />
+        <FactsStrip />
         <PainPointsSection />
         <SolutionSection />
         <section id="servicos" className="scroll-mt-24">

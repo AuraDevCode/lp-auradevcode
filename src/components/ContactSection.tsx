@@ -29,7 +29,7 @@ export const ContactBlock = ({ heading = "Tem um projeto em mente?" }: { heading
   return (
     <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-10 lg:gap-20">
       <div>
-        <h2 className="text-3xl md:text-5xl mb-5">{heading}</h2>
+        <h2 className="title-rule text-3xl md:text-5xl mb-5">{heading}</h2>
         <p className="text-lg text-muted-foreground mb-8 max-w-lg">
           Conte o que você precisa. Respondemos em até 1 dia útil e, se fizer sentido, marcamos uma conversa sem custo.
         </p>

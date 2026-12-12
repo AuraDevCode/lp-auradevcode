@@ -26,7 +26,7 @@ const DifferentialsSection = () => {
     <section className="py-14 md:py-24 border-t border-border">
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <h2 className="text-3xl md:text-4xl mb-4">Como trabalhamos</h2>
+          <h2 className="title-rule text-3xl md:text-4xl mb-4">Como trabalhamos</h2>
           <p className="text-muted-foreground text-lg">Quatro etapas, do primeiro contato ao sistema em uso.</p>
         </div>
 
@@ -36,7 +36,7 @@ const DifferentialsSection = () => {
               key={step.title}
               className="relative pl-10 pb-10 last:pb-0 md:pl-0 md:pb-0 md:pt-8 md:border-t md:border-border border-l md:border-l-0 border-border ml-3 md:ml-0"
             >
-              <span className="absolute -left-3 top-0 md:left-0 md:-top-3.5 w-7 h-7 rounded-full bg-background border border-border text-sm font-display flex items-center justify-center text-foreground">
+              <span className="absolute -left-3 top-0 md:left-0 md:-top-3.5 w-7 h-7 rounded-full bg-background border border-primary text-sm font-display flex items-center justify-center text-primary">
                 {index + 1}
               </span>
               <h3 className="text-xl mb-3">{step.title}</h3>

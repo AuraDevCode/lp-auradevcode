@@ -4,7 +4,7 @@ import { getWhatsappLink, siteConfig, whatsappMessages } from "@/config/site";
 import { products } from "@/data/projects";
 
 const whatsappLink = getWhatsappLink(whatsappMessages.startProject);
-const minhaObra = products[0];
+const mosaic = ["minha-obra", "auraquiz", "auraedu", "kalenda"].map((slug) => products.find((p) => p.slug === slug)!);
 
 const HeroSection = () => {
   return (
@@ -37,26 +37,30 @@ const HeroSection = () => {
             </Link>
           </div>
 
-          <p className="mt-8 text-sm text-muted-foreground">
-            Em produção: {minhaObra.title} (publicado na Google Play), AuraQuiz e AuraEdu.
-          </p>
         </div>
 
-        <div className="lg:col-span-6">
-          <figure className="rounded-lg border border-border bg-card overflow-hidden">
-            <img
-              src={minhaObra.cover}
-              alt="Arte do app Minha Obra, de gestão de obras e reformas"
-              width={minhaObra.coverSize.width}
-              height={minhaObra.coverSize.height}
-              {...({ fetchpriority: "high" } as object)}
-              decoding="async"
-              className="w-full h-auto block"
-            />
-            <figcaption className="px-4 py-3 text-sm text-muted-foreground border-t border-border">
-              Minha Obra · {minhaObra.status}
-            </figcaption>
-          </figure>
+        <div className="lg:col-span-6" aria-label="Alguns projetos da Aura Dev">
+          <ul className="grid grid-cols-2 gap-3 md:gap-4">
+            {mosaic.map((p, i) => (
+              <li key={p.slug} className={i % 2 === 1 ? "mt-6 md:mt-10" : ""}>
+                <figure className="rounded-lg border border-border bg-card overflow-hidden">
+                  <img
+                    src={p.cover}
+                    alt={`Arte do ${p.title}`}
+                    width={p.coverSize.width}
+                    height={p.coverSize.height}
+                    decoding="async"
+                    {...(i === 0 ? ({ fetchpriority: "high" } as object) : {})}
+                    className="w-full h-auto block"
+                  />
+                  <figcaption className="px-3 py-2 text-sm border-t border-border">
+                    <span className="block font-medium">{p.title}</span>
+                    <span className="block text-muted-foreground">{p.status}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

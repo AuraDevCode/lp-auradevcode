@@ -10,7 +10,7 @@ const AboutSection = () => {
           [CONFIRMAR: foto]
         </div>
         <div className="md:col-span-9">
-          <h2 className="text-3xl md:text-4xl mb-4">Quem vai cuidar do seu projeto</h2>
+          <h2 className="title-rule text-3xl md:text-4xl mb-4">Quem vai cuidar do seu projeto</h2>
           <p className="text-lg mb-1">[CONFIRMAR: nome] · [CONFIRMAR: função]</p>
           <p className="text-muted-foreground mb-4">Aracaju/SE</p>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl">

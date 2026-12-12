@@ -101,6 +101,15 @@
   /* Alvo de toque mínimo de 44px sem mudar o visual do texto */
   .touch-target { @apply inline-flex items-center min-h-[44px]; }
 
+  .title-rule::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin-bottom: 1.25rem;
+    background: hsl(var(--primary));
+  }
+
   .section-label {
     @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground;
   }

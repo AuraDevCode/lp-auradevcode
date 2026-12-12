@@ -37,7 +37,7 @@ const ServicesSection = () => {
     <section className="py-14 md:py-24 border-t border-border">
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <h2 className="text-3xl md:text-4xl mb-4">O que a gente desenvolve</h2>
+          <h2 className="title-rule text-3xl md:text-4xl mb-4">O que a gente desenvolve</h2>
           <p className="text-muted-foreground text-lg">
             Do primeiro rascunho ao sistema rodando, com suporte depois da entrega.
           </p>

@@ -30,14 +30,14 @@ const PainPointsSection = () => {
     <section className="py-14 md:py-24 border-t border-border">
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <h2 className="text-3xl md:text-4xl mb-4">O que está te travando?</h2>
+          <h2 className="title-rule text-3xl md:text-4xl mb-4">O que está te travando?</h2>
           <p className="text-muted-foreground text-lg">Três situações em que vale trocar a planilha por um sistema.</p>
         </div>
 
         <ol className="grid md:grid-cols-3 md:divide-x divide-y md:divide-y-0 divide-border border-y border-border">
           {painPoints.map((point, index) => (
             <li key={point.title} className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0">
-              <span className="font-display text-sm text-muted-foreground">0{index + 1}</span>
+              <span className="font-display text-sm text-primary">0{index + 1}</span>
               <h3 className="text-xl mt-3 mb-3">{point.title}</h3>
               <p className="text-muted-foreground leading-relaxed mb-4">{point.description}</p>
               <p className="text-foreground/90 leading-relaxed">{point.delivery}</p>

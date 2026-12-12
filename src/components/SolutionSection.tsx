@@ -20,7 +20,7 @@ const SolutionSection = () => {
     <section className="py-14 md:py-24 border-t border-border bg-card/40">
       <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-10 lg:gap-20">
         <div>
-          <h2 className="text-3xl md:text-4xl mb-6">Software feito a partir do seu processo</h2>
+          <h2 className="title-rule text-3xl md:text-4xl mb-6">Software feito a partir do seu processo</h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
             Cada sistema da {siteConfig.company.name} começa pelo jeito que sua equipe já trabalha. No Minha Obra, por
             exemplo, as notas fiscais são lidas por OCR e os gastos da obra ficam em um só lugar.
