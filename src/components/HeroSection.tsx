@@ -9,6 +9,8 @@ const whatsappLink = getWhatsappLink(whatsappMessages.startProject);
 const shapes: DotShape[] = [
   { image: auraLogo },
   { text: "Minha Obra" },
+  { text: "Meu Sergipe" },
+  { text: "Pouso" },
   { text: "Finora" },
   { text: "Kalenda" },
   { text: "Aura Quiz" },

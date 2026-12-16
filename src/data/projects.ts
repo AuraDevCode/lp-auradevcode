@@ -1,4 +1,6 @@
 import minhaObraCapa from "@/assets/projetos/minha-obra-capa.webp";
+import pousoCapa from "@/assets/projetos/pouso-capa.webp";
+import meuSergipeCapa from "@/assets/projetos/meu-sergipe-capa.webp";
 import finoraCapa from "@/assets/projetos/finora-capa.webp";
 import kalendaCapa from "@/assets/projetos/kalenda-capa.webp";
 import vedraCapa from "@/assets/projetos/vedra-capa.webp";
@@ -49,6 +51,41 @@ export const products: Product[] = [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=br.com.auradevcode.obra" },
       { label: "Versão web", href: "https://obra.auradevcode.com.br/" },
     ],
+  },
+  {
+    slug: "meu-sergipe",
+    category: "Turismo",
+    short: "Check-in nas cidades de Sergipe e mapa com as suas fotos.",
+    title: "Meu Sergipe",
+    cover: meuSergipeCapa,
+    coverSize: COVER,
+    status: "Publicado na Google Play",
+    platform: "Android + Web",
+    published: true,
+    description:
+      "Conheça Sergipe cidade por cidade: faça check-in nas 75 cidades e monte o seu próprio mapa de viagens com as suas fotos.",
+    tags: ["PWA", "Capacitor", "Android"],
+    year: "2026",
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=br.com.auradevcode.meusergipe" },
+      { label: "Versão web", href: "https://meusergipe.auradevcode.com.br/" },
+    ],
+  },
+  {
+    slug: "pouso",
+    category: "Marketing",
+    short: "Criador de landing pages com botão direto para o WhatsApp.",
+    title: "Pouso",
+    cover: pousoCapa,
+    coverSize: COVER,
+    status: "No ar",
+    platform: "Web (SaaS)",
+    published: true,
+    description:
+      "Criador de landing pages para profissionais e pequenos negócios: responda algumas perguntas, ajuste o texto clicando nele e publique a página com botão direto para o WhatsApp.",
+    tags: ["SaaS", "Landing pages", "WhatsApp"],
+    year: "2026",
+    links: [{ label: "Acessar", href: "https://lp.auradevcode.com.br/" }],
   },
   {
     slug: "finora",
