@@ -7,7 +7,7 @@ import CtaBand from "@/components/CtaBand";
 import type { DotShape } from "@/components/DotCanvas";
 import { products, sites } from "@/data/projects";
 
-const shapes: DotShape[] = [...products.slice(0, 8), ...sites].map((p) => ({ text: p.title }));
+const shapes: DotShape[] = [...products.slice(0, 10), ...sites].map((p) => ({ text: p.title }));
 
 const Portfolio = () => (
   <PageShell page="portfolio">

@@ -1,9 +1,11 @@
-import { Calculator, CalendarClock, Globe, GraduationCap, HardHat, Lock, MapPin, PlaneLanding, Trophy, Wallet, type LucideIcon } from "lucide-react";
+import { Calculator, CalendarClock, Dumbbell, Globe, GraduationCap, HardHat, Lock, MapPin, PlaneLanding, Tag, Trophy, Wallet, type LucideIcon } from "lucide-react";
 
 const icons: Record<string, LucideIcon> = {
   "minha-obra": HardHat,
   "meu-sergipe": MapPin,
   pouso: PlaneLanding,
+  aurafit: Dumbbell,
+  achadim: Tag,
   finora: Wallet,
   kalenda: CalendarClock,
   vedra: Lock,

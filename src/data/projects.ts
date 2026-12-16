@@ -1,6 +1,8 @@
 import minhaObraCapa from "@/assets/projetos/minha-obra-capa.webp";
 import pousoCapa from "@/assets/projetos/pouso-capa.webp";
 import meuSergipeCapa from "@/assets/projetos/meu-sergipe-capa.webp";
+import aurafitCapa from "@/assets/projetos/aurafit-capa.webp";
+import achadimCapa from "@/assets/projetos/achadim-capa.webp";
 import finoraCapa from "@/assets/projetos/finora-capa.webp";
 import kalendaCapa from "@/assets/projetos/kalenda-capa.webp";
 import vedraCapa from "@/assets/projetos/vedra-capa.webp";
@@ -162,6 +164,36 @@ export const products: Product[] = [
     tags: ["React", "PHP", "MySQL"],
     year: "2026",
     links: [{ label: "Acessar", href: "https://edu.auradevcode.com.br/" }],
+  },
+  {
+    slug: "aurafit",
+    category: "Saúde",
+    short: "Treinos, dieta, hábitos e evolução em um só app.",
+    title: "AuraFit",
+    cover: aurafitCapa,
+    coverSize: COVER,
+    status: "No ar",
+    platform: "Web",
+    published: true,
+    description: "Controle de treinos, dieta, frequência, hábitos e evolução em um app pensado para o celular.",
+    tags: ["React", "Android", "Saúde"],
+    year: "2026",
+    links: [{ label: "Acessar", href: "https://fit.auradevcode.com.br/" }],
+  },
+  {
+    slug: "achadim",
+    category: "Casa",
+    short: "Listas de compras para a casa, com alertas de preço.",
+    title: "Achadim",
+    cover: achadimCapa,
+    coverSize: COVER,
+    status: "No ar",
+    platform: "Web",
+    published: true,
+    description: "Monte a casa pagando menos: listas compartilhadas, alertas de preço e achados dos amigos.",
+    tags: ["Next.js", "TypeScript", "MySQL"],
+    year: "2026",
+    links: [{ label: "Acessar", href: "https://ninho.auradevcode.com.br/" }],
   },
   {
     slug: "simulador-fator-r",
