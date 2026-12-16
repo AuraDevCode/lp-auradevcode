@@ -1,4 +1,4 @@
-// Pré-render pós-build: gera HTML estático para / e /portfolio e 404.html (noindex).
+// Pré-render pós-build: gera HTML estático para cada página e 404.html (noindex).
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
@@ -6,7 +6,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
-const { render, faqs } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
+const { render, faqs, pages } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
 
 const SITE = "https://auradevcode.com.br";
 const template = readFileSync(path.join(dist, "index.html"), "utf8");
@@ -20,17 +20,24 @@ const preload = interFont
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
+const page = (p, extra) => ({
+  url: p.path,
+  out: p.path === "/" ? "index.html" : `${p.path.slice(1)}/index.html`,
+  title: p.title,
+  description: p.description,
+  ogDescription: p.description,
+  image: "og-home.jpg",
+  imageAlt: "Aura Dev: sistemas web e apps Android sob medida",
+  canonical: `${SITE}${p.path}`,
+  ...extra,
+});
+
 const routes = [
-  {
-    url: "/",
-    out: "index.html",
-    title: "Aura Dev | Sistemas web, apps e automação com IA",
-    description:
-      "Sistemas web sob medida, apps Android e automação com inteligência artificial. Do levantamento ao app publicado na loja. Aracaju/SE, atendimento em todo o Brasil.",
-    ogDescription: "Do levantamento ao app publicado na loja. Sistemas web, apps Android e automação com IA.",
-    image: "og-home.jpg",
-    imageAlt: "Aura Dev: sistemas web e apps Android sob medida",
-    canonical: `${SITE}/`,
+  page(pages.home, { ogDescription: "Do levantamento ao app publicado na loja. Sistemas web, apps Android e automação com IA." }),
+  page(pages.services),
+  page(pages.portfolio, { image: "og-portfolio.jpg", imageAlt: "Aura Dev: projetos e portfólio" }),
+  page(pages.process),
+  page(pages.contact, {
     jsonld: {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -40,18 +47,7 @@ const routes = [
         acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
     },
-  },
-  {
-    url: "/portfolio",
-    out: "portfolio/index.html",
-    title: "Projetos e portfólio | Aura Dev",
-    description:
-      "Apps publicados, sistemas em produção e sites desenvolvidos pela Aura Dev, com o status real de cada projeto.",
-    ogDescription: "Apps publicados, sistemas em produção e sites, com o status real de cada projeto.",
-    image: "og-portfolio.jpg",
-    imageAlt: "Aura Dev: projetos e portfólio",
-    canonical: `${SITE}/portfolio`,
-  },
+  }),
   {
     url: "/__404__",
     out: "404.html",

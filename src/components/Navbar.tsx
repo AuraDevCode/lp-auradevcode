@@ -3,23 +3,16 @@ import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import auraLogo from "@/assets/aura-logo.webp";
 import { getWhatsappLink, siteConfig, whatsappMessages } from "@/config/site";
+import { pages } from "@/config/pages";
 
-const navLinks = [
-  { label: "Serviços", href: siteConfig.links.sections.services, section: "servicos" },
-  { label: "Como trabalhamos", href: siteConfig.links.sections.process, section: "como-trabalhamos" },
-  { label: "Projetos", href: siteConfig.links.portfolio, section: "projetos" },
-  { label: "Dúvidas", href: siteConfig.links.sections.faq, section: "perguntas" },
-  { label: "Contato", href: siteConfig.links.sections.contact, section: "contato" },
-];
+const navLinks = [pages.home, pages.services, pages.portfolio, pages.process, pages.contact];
 
-const spySections = ["servicos", "projetos", "como-trabalhamos", "perguntas", "contato"];
 const whatsappLink = getWhatsappLink(whatsappMessages.startProject);
 
 const Navbar = () => {
   const { pathname } = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
@@ -29,30 +22,6 @@ const Navbar = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Scroll-spy na home
-  useEffect(() => {
-    if (pathname !== "/") {
-      setActiveSection(null);
-      return;
-    }
-    const els = spySections.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-    els.forEach((el) => observer.observe(el));
-    const onTop = () => window.scrollY < 200 && setActiveSection(null);
-    window.addEventListener("scroll", onTop, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onTop);
-    };
-  }, [pathname]);
 
   useEffect(() => setIsOpen(false), [pathname]);
 
@@ -81,11 +50,9 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  const isActive = (link: (typeof navLinks)[number]) =>
-    link.section === "projetos" ? pathname === "/portfolio" : pathname === "/" && activeSection === link.section;
-
-  const ariaCurrent = (link: (typeof navLinks)[number]) =>
-    isActive(link) ? (link.section === "projetos" ? "page" : "location") : undefined;
+  const current = pathname.replace(/\/$/, "") || "/";
+  const isActive = (link: (typeof navLinks)[number]) => current === link.path;
+  const ariaCurrent = (link: (typeof navLinks)[number]) => (isActive(link) ? ("page" as const) : undefined);
 
   const linkClass = (active: boolean) =>
     `relative py-1 transition-colors hover:text-foreground ${
@@ -103,31 +70,35 @@ const Navbar = () => {
       <nav
         ref={navRef}
         aria-label="Principal"
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-          isScrolled || isOpen ? "bg-background border-b border-border" : "bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-50 ${
+          isOpen
+            ? "bg-background border-b border-border"
+            : isScrolled
+              ? "bg-background/90 backdrop-blur border-b border-border lg:bg-transparent lg:border-0 lg:backdrop-blur-none"
+              : ""
         }`}
       >
-        <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="px-6">
+          <div className="flex items-center justify-between h-16 lg:h-14 lg:mt-3 lg:mx-auto lg:w-fit lg:gap-8 lg:rounded-full lg:border lg:border-border lg:bg-card/95 lg:backdrop-blur lg:pl-5 lg:pr-2 lg:shadow-lg lg:shadow-black/5">
             <Link to="/" className="flex items-center gap-3 min-h-[44px]">
               <img src={auraLogo} alt="" width={40} height={40} className="w-10 h-10 object-contain" />
-              <span className="text-xl font-display font-semibold tracking-tight">{siteConfig.company.name}</span>
+              <span className="text-lg font-semibold tracking-tight whitespace-nowrap">{siteConfig.company.name}</span>
             </Link>
 
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-6 text-sm">
               {navLinks.map((link) => (
-                <Link key={link.label} to={link.href} aria-current={ariaCurrent(link)} className={linkClass(isActive(link))}>
+                <Link key={link.label} to={link.path} aria-current={ariaCurrent(link)} className={linkClass(isActive(link))}>
                   {link.label}
                 </Link>
               ))}
             </div>
 
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <a
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="solid-button inline-flex items-center rounded-md px-5 h-10 text-sm"
+                className="btn-grad"
               >
                 Falar no WhatsApp
               </a>
@@ -136,7 +107,7 @@ const Navbar = () => {
             <button
               ref={buttonRef}
               type="button"
-              className="md:hidden -mr-2 w-12 h-12 inline-flex items-center justify-center"
+              className="lg:hidden -mr-2 w-12 h-12 inline-flex items-center justify-center"
               aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isOpen}
               aria-controls="menu-mobile"
@@ -148,12 +119,12 @@ const Navbar = () => {
         </div>
 
         {isOpen && (
-          <div id="menu-mobile" className="md:hidden bg-background border-t border-border h-[calc(100dvh-4rem)] overflow-y-auto">
+          <div id="menu-mobile" className="lg:hidden bg-background border-t border-border h-[calc(100dvh-4rem)] overflow-y-auto">
             <div className="container mx-auto px-6 py-4 flex flex-col">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
-                  to={link.href}
+                  to={link.path}
                   aria-current={ariaCurrent(link)}
                   className={`min-h-[48px] flex items-center text-lg border-b border-border ${
                     isActive(link) ? "text-primary" : "text-foreground"

@@ -1,3 +1,5 @@
+import SectionHead from "./SectionHead";
+
 const steps = [
   {
     title: "Conversa e levantamento",
@@ -21,40 +23,35 @@ const steps = [
   },
 ];
 
-const DifferentialsSection = () => {
-  return (
-    <section className="py-14 md:py-24 border-t border-border">
-      <div className="container mx-auto px-6">
-        <div className="max-w-2xl mb-10 md:mb-14">
-          <h2 className="title-rule text-3xl md:text-4xl mb-4">Como trabalhamos</h2>
-          <p className="text-muted-foreground text-lg">Quatro etapas, do primeiro contato ao sistema em uso.</p>
-        </div>
+/* Quadrado de pontos: cada etapa acende mais uma parte */
+const Matrix = ({ level }: { level: number }) => (
+  <span className="grid grid-cols-6 gap-1.5 w-fit" aria-hidden="true">
+    {Array.from({ length: 36 }, (_, i) => (
+      <span
+        key={i}
+        className={`w-1.5 h-1.5 rounded-full transition-all duration-500 group-hover:scale-150 ${
+          i % 6 <= level + 1 ? "bg-primary group-hover:bg-brand-2" : "bg-border"
+        }`}
+        style={{ transitionDelay: `${((i % 6) + Math.floor(i / 6)) * 35}ms` }}
+      />
+    ))}
+  </span>
+);
 
-        <ol className="grid md:grid-cols-4 gap-0 md:gap-8 relative">
-          {steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="relative pl-10 pb-10 last:pb-0 md:pl-0 md:pb-0 md:pt-8 md:border-t md:border-border border-l md:border-l-0 border-border ml-3 md:ml-0"
-            >
-              <span className="absolute -left-3 top-0 md:left-0 md:-top-3.5 w-7 h-7 rounded-full bg-background border border-primary text-sm font-display flex items-center justify-center text-primary">
-                {index + 1}
-              </span>
-              <h3 className="text-xl mb-3">{step.title}</h3>
-              <p className="text-muted-foreground leading-relaxed mb-4">{step.description}</p>
-              <ul className="space-y-2 text-foreground/85">
-                {step.features.map((feature) => (
-                  <li key={feature} className="flex gap-3">
-                    <span className="mt-2.5 w-1 h-1 rounded-full bg-muted-foreground shrink-0" aria-hidden="true" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-};
+const DifferentialsSection = () => (
+  <section className="rail">
+    <SectionHead label="Como trabalhamos" title="Do primeiro contato ao sistema em uso" />
+    <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border-t border-border">
+      {steps.map((step, index) => (
+        <li key={step.title} className="spot group bg-card p-7 md:p-8">
+          <Matrix level={index} />
+          <h3 className="text-lg font-semibold mt-10 mb-2">{step.title}</h3>
+          <p className="text-muted-foreground mb-5">{step.description}</p>
+          <p className="mono-label text-muted-foreground leading-6">{step.features.join(" · ")}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+);
 
 export default DifferentialsSection;

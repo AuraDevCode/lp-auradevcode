@@ -1,60 +1,36 @@
-import { Link } from "react-router-dom";
+import SectionHead from "./SectionHead";
 
 const painPoints = [
   {
     title: "Planilhas e retrabalho",
-    description:
-      "Informação espalhada em planilhas, papel e WhatsApp. O mesmo dado é digitado várias vezes e algo sempre se perde.",
-    delivery:
-      "Um sistema único para o seu processo. Exemplo: o Minha Obra reúne etapas, gastos, compras e fornecedores de uma obra, com leitura de notas por OCR.",
-    project: { label: "Ver o Minha Obra", href: "/portfolio" },
+    description: "Informação espalhada em planilhas, papel e WhatsApp. O mesmo dado é digitado várias vezes.",
+    delivery: "Um sistema único para o seu processo, como o Minha Obra faz com etapas, gastos e fornecedores.",
   },
   {
     title: "Sistema difícil de mudar",
-    description: "O sistema atual é antigo e cada ajuste demora semanas, ou ninguém mais sabe como ele funciona.",
-    delivery:
-      "Um sistema web novo, com código organizado e entregue a você, que evolui em entregas semanais em vez de ajustes que levam semanas.",
-    project: null,
+    description: "Cada ajuste demora semanas, ou ninguém mais sabe como o sistema funciona.",
+    delivery: "Código organizado, entregue a você, que evolui em entregas semanais.",
   },
   {
     title: "Atendimento que não escala",
-    description: "O WhatsApp lota, agendamentos e cobranças são feitos à mão e o cliente espera mais do que deveria.",
-    delivery:
-      "Agenda, portal do cliente e cobranças integrados ao WhatsApp. É o que o Kalenda, nosso sistema de agendamento em desenvolvimento, faz.",
-    project: { label: "Ver o Kalenda", href: "/portfolio" },
+    description: "O WhatsApp lota e agendamentos e cobranças são feitos à mão.",
+    delivery: "Agenda, portal do cliente e cobranças integrados, como no Kalenda, hoje em desenvolvimento.",
   },
 ];
 
-const PainPointsSection = () => {
-  return (
-    <section className="py-14 md:py-24 border-t border-border">
-      <div className="container mx-auto px-6">
-        <div className="max-w-2xl mb-10 md:mb-14">
-          <h2 className="title-rule text-3xl md:text-4xl mb-4">O que está te travando?</h2>
-          <p className="text-muted-foreground text-lg">Três situações em que vale trocar a planilha por um sistema.</p>
-        </div>
-
-        <ol className="grid md:grid-cols-3 md:divide-x divide-y md:divide-y-0 divide-border border-y border-border">
-          {painPoints.map((point, index) => (
-            <li key={point.title} className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0">
-              <span className="font-display text-sm text-primary">0{index + 1}</span>
-              <h3 className="text-xl mt-3 mb-3">{point.title}</h3>
-              <p className="text-muted-foreground leading-relaxed mb-4">{point.description}</p>
-              <p className="text-foreground/90 leading-relaxed">{point.delivery}</p>
-              {point.project && (
-                <Link
-                  to={point.project.href}
-                  className="touch-target mt-2 text-primary underline underline-offset-4 hover:text-foreground"
-                >
-                  {point.project.label} →
-                </Link>
-              )}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-};
+const PainPointsSection = () => (
+  <section className="rail">
+    <SectionHead label="O problema" title="O que está te travando?" />
+    <ul className="grid md:grid-cols-3 border-t border-border divide-y md:divide-y-0 md:divide-x divide-border">
+      {painPoints.map((p) => (
+        <li key={p.title} className="spot bg-card p-7 md:p-10 flex flex-col">
+          <h3 className="text-xl font-semibold mb-3">{p.title}</h3>
+          <p className="text-muted-foreground mb-8">{p.description}</p>
+          <p className="mt-auto pt-5 border-t border-border">{p.delivery}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 
 export default PainPointsSection;

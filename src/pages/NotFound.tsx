@@ -5,7 +5,7 @@ const NotFound = () => {
   useSeo({ title: "Página não encontrada | Aura Dev", description: "A página que você procura não existe.", path: null });
 
   return (
-    <main id="conteudo" className="flex min-h-screen items-center justify-center bg-background px-6">
+    <main id="conteudo" className="flex min-h-screen items-center justify-center aura-bg px-6">
       <div className="text-center">
         <p className="font-display text-6xl mb-4">404</p>
         <h1 className="text-2xl mb-4">Página não encontrada</h1>

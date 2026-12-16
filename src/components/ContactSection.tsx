@@ -7,7 +7,7 @@ const projectTypes = ["Sistema web", "App Android", "Automação com IA", "Integ
 const fieldClass =
   "w-full rounded-md bg-card border border-input px-3 min-h-[44px] text-base text-foreground placeholder:text-muted-foreground";
 
-export const ContactBlock = ({ heading = "Tem um projeto em mente?" }: { heading?: string }) => {
+export const ContactBlock = ({ heading = "Conte o seu projeto" }: { heading?: string }) => {
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [type, setType] = useState(projectTypes[0]);
@@ -27,9 +27,9 @@ export const ContactBlock = ({ heading = "Tem um projeto em mente?" }: { heading
   };
 
   return (
-    <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-10 lg:gap-20">
+    <div className="px-6 md:px-12 grid lg:grid-cols-2 gap-10 lg:gap-20">
       <div>
-        <h2 className="title-rule text-3xl md:text-5xl mb-5">{heading}</h2>
+        <h2 className="text-4xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.02] mb-6">{heading}</h2>
         <p className="text-lg text-muted-foreground mb-8 max-w-lg">
           Conte o que você precisa. Respondemos em até 1 dia útil e, se fizer sentido, marcamos uma conversa sem custo.
         </p>
@@ -38,7 +38,7 @@ export const ContactBlock = ({ heading = "Tem um projeto em mente?" }: { heading
             href={getWhatsappLink(whatsappMessages.scheduleCall)}
             target="_blank"
             rel="noopener noreferrer"
-            className="solid-button inline-flex items-center justify-center rounded-md min-h-[52px] px-7 text-base"
+            className="btn-grad"
           >
             Falar no WhatsApp
             <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
@@ -87,7 +87,7 @@ export const ContactBlock = ({ heading = "Tem um projeto em mente?" }: { heading
 };
 
 const ContactSection = () => (
-  <section className="py-14 md:py-24 border-t border-border bg-card/40">
+  <section className="rail py-16 md:py-28">
     <ContactBlock />
   </section>
 );

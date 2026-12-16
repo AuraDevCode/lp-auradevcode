@@ -14,6 +14,8 @@ export type ProjectLink = { label: string; href: string };
 export type Product = {
   slug: string;
   title: string;
+  category: string;
+  short: string;
   status: string;
   platform: string;
   description: string;
@@ -31,6 +33,8 @@ const COVER = { width: 800, height: 391 };
 export const products: Product[] = [
   {
     slug: "minha-obra",
+    category: "Gestão",
+    short: "Obras e reformas: etapas, orçamentos, compras e gastos.",
     title: "Minha Obra",
     cover: minhaObraCapa,
     coverSize: COVER,
@@ -48,6 +52,8 @@ export const products: Product[] = [
   },
   {
     slug: "finora",
+    category: "Finanças",
+    short: "Finanças pessoais e da família, com importação de extratos.",
     title: "Finora",
     cover: finoraCapa,
     coverSize: COVER,
@@ -61,6 +67,8 @@ export const products: Product[] = [
   },
   {
     slug: "kalenda",
+    category: "Atendimento",
+    short: "Agendamento e cobranças para clínicas e profissionais.",
     title: "Kalenda",
     cover: kalendaCapa,
     coverSize: COVER,
@@ -74,6 +82,8 @@ export const products: Product[] = [
   },
   {
     slug: "vedra",
+    category: "Privacidade",
+    short: "Bloqueio de apps com PIN ou digital, 100% offline.",
     title: "Vedra",
     cover: vedraCapa,
     coverSize: COVER,
@@ -87,6 +97,8 @@ export const products: Product[] = [
   },
   {
     slug: "auraquiz",
+    category: "Educação",
+    short: "Quizzes em estilo game show para a sala de aula.",
     title: "AuraQuiz",
     cover: auraquizCapa,
     coverSize: COVER,
@@ -100,6 +112,8 @@ export const products: Product[] = [
   },
   {
     slug: "auraedu",
+    category: "Educação",
+    short: "Portal de cursos online com área do aluno.",
     title: "AuraEdu",
     cover: auraeduCapa,
     coverSize: COVER,
@@ -114,6 +128,8 @@ export const products: Product[] = [
   },
   {
     slug: "simulador-fator-r",
+    category: "Finanças",
+    short: "Simples Nacional, Fator R e Reforma Tributária.",
     title: "Simulador Fator R",
     cover: simuladorCapa,
     coverSize: COVER,

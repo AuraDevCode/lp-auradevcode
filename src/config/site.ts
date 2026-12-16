@@ -18,12 +18,6 @@ export const siteConfig = {
   links: {
     website: "https://auradevcode.com.br",
     portfolio: "/portfolio",
-    sections: {
-      services: "/#servicos",
-      process: "/#como-trabalhamos",
-      faq: "/#perguntas",
-      contact: "/#contato",
-    },
   },
 } as const;
 

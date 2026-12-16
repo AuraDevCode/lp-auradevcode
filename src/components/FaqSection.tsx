@@ -35,9 +35,9 @@ export const faqs = [
 
 const FaqSection = () => {
   return (
-    <section className="py-14 md:py-24 border-t border-border">
-      <div className="container mx-auto px-6 grid lg:grid-cols-12 gap-8 lg:gap-16">
-        <h2 className="title-rule lg:col-span-4 text-3xl md:text-4xl">Antes de começar</h2>
+    <section className="rail">
+      <div className="px-6 md:px-12 py-16 md:py-28 grid lg:grid-cols-12 gap-8 lg:gap-16">
+        <h2 className="lg:col-span-4 text-4xl md:text-5xl font-medium tracking-[-0.035em]">Antes de começar</h2>
 
         <Accordion type="single" collapsible className="lg:col-span-8">
           {faqs.map((faq, index) => (

@@ -1,62 +1,50 @@
 @import "@fontsource-variable/sora";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* Paleta Aura: roxo, turquesa e lima (cores do logo) sobre roxo profundo */
   :root {
-    /* Aura Dev: dark sóbrio, grafite levemente quente + um único destaque */
-    --background: 220 7% 7%;          /* #111214 */
-    --foreground: 0 0% 95%;
-
-    --card: 220 8% 10%;               /* #18191c */
-    --card-foreground: 0 0% 95%;
-
-    --popover: 220 8% 10%;
-    --popover-foreground: 0 0% 95%;
-
-    /* Destaque: roxo claro, ≥ 4,5:1 sobre fundo e cards */
-    --primary: 255 100% 80%;          /* #b59cff */
-    --primary-hover: 255 100% 86%;
-    --primary-foreground: 220 7% 7%;
-
-    --secondary: 220 8% 12%;
-    --secondary-foreground: 0 0% 95%;
-
-    --muted: 220 8% 14%;
-    --muted-foreground: 220 8% 66%;   /* ≈ #a0a3ab */
-
-    --accent: 220 8% 14%;
-    --accent-foreground: 0 0% 95%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 222 8% 18%;             /* #2a2c31 */
-    --input: 222 8% 18%;
-    --ring: 255 100% 80%;
-
+    color-scheme: dark;
+    --background: 256 38% 7%;
+    --foreground: 250 30% 96%;
+    --card: 256 34% 10%;
+    --card-foreground: 250 30% 96%;
+    --popover: 256 34% 10%;
+    --popover-foreground: 250 30% 96%;
+    --primary: 268 85% 72%;
+    --primary-hover: 268 85% 80%;
+    --primary-foreground: 256 38% 7%;
+    --brand-2: 176 75% 45%;
+    --secondary: 256 28% 15%;
+    --secondary-foreground: 250 30% 96%;
+    --muted: 256 28% 15%;
+    --muted-foreground: 252 16% 72%;
+    --accent: 256 28% 15%;
+    --accent-foreground: 250 30% 96%;
+    --destructive: 0 75% 65%;
+    --destructive-foreground: 256 38% 7%;
+    --border: 256 26% 20%;
+    --input: 256 22% 32%;
+    --ring: 268 85% 72%;
     --radius: 0.5rem;
-
-    /* Status (apenas badges do portfólio): verde discreto */
-    --status: 150 28% 62%;
-
-    --surface: 220 8% 10%;
-    --surface-hover: 220 8% 13%;
-
+    --status: 86 70% 60%;
+    --surface: 256 34% 10%;
+    --surface-hover: 256 28% 15%;
     --font-sans: 'Inter Variable', system-ui, sans-serif;
-    --font-display: 'Sora Variable', 'Inter Variable', system-ui, sans-serif;
+    --font-display: 'Inter Variable', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  }
 
-    --sidebar-background: 220 7% 7%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 255 100% 80%;
-    --sidebar-primary-foreground: 220 7% 7%;
-    --sidebar-accent: 220 8% 12%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 222 8% 18%;
-    --sidebar-ring: 255 100% 80%;
+  /* Rodapé: um tom mais fundo que a página */
+  .theme-dark {
+    --background: 258 45% 5%;
+    border-top: 1px solid hsl(var(--border));
+    background: hsl(var(--background));
   }
 }
 
@@ -84,35 +72,77 @@
 }
 
 @layer components {
-  .aura-card {
-    @apply bg-card rounded-lg border border-border p-6;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+  /* Fundo da página: pontos e brilhos nas cores do logo */
+  .aura-bg {
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(hsl(268 60% 80% / 0.14) 1px, transparent 1px),
+      radial-gradient(760px 620px at 92% 120px, hsl(178 80% 40% / 0.22), transparent 70%),
+      radial-gradient(700px 600px at 4% 40px, hsl(272 85% 55% / 0.26), transparent 70%),
+      radial-gradient(640px 420px at 60% 900px, hsl(86 80% 50% / 0.08), transparent 70%),
+      radial-gradient(800px 700px at 0% 45%, hsl(178 80% 40% / 0.12), transparent 70%),
+      radial-gradient(800px 700px at 100% 72%, hsl(272 85% 55% / 0.16), transparent 70%);
+    background-size: 24px 24px, auto, auto, auto, auto, auto;
   }
 
-  .aura-card:hover { @apply border-primary/40; }
-
-  .solid-button {
-    @apply font-semibold bg-primary text-primary-foreground;
-    transition: background-color 0.2s ease;
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
-  .solid-button:hover { background-color: hsl(var(--primary-hover)); }
+  .mono-label {
+    font-family: var(--font-mono);
+    @apply text-[12px] uppercase tracking-[0.08em];
+  }
 
-  /* Alvo de toque mínimo de 44px sem mudar o visual do texto */
+  /* Moldura com trilhos verticais */
+  .rail { @apply mx-auto w-full max-w-[1240px] border-x border-border; }
+
+  .btn-grad {
+    @apply mono-label inline-flex items-center justify-center rounded-full min-h-[44px] px-6 text-white font-semibold;
+    background-image: linear-gradient(100deg, hsl(176 80% 27%), hsl(268 70% 52%) 65%, hsl(268 70% 52%));
+    background-size: 160% 100%;
+    transition: background-position 0.4s ease, transform 0.2s ease;
+  }
+  .btn-grad:hover { background-position: 100% 0; transform: translateY(-1px); }
+  .btn-grad svg { transition: transform 0.25s ease; }
+  .btn-grad:hover svg { transform: translateX(4px); }
+
+  .btn-line {
+    @apply mono-label inline-flex items-center justify-center rounded-full min-h-[44px] px-5 border border-foreground/30 transition-colors;
+  }
+  .btn-line:hover { @apply bg-foreground text-background; }
+
+  .solid-button { @apply font-semibold bg-foreground text-background transition-colors; }
+  .solid-button:hover { @apply bg-primary text-primary-foreground; }
+
   .touch-target { @apply inline-flex items-center min-h-[44px]; }
 
-  .title-rule::before {
+  /* Holofote de pontos que segue o mouse */
+  .spot { position: relative; isolation: isolate; }
+  .spot::after {
     content: "";
-    display: block;
-    width: 2.5rem;
-    height: 2px;
-    margin-bottom: 1.25rem;
-    background: hsl(var(--primary));
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background-image: radial-gradient(hsl(var(--primary) / 0.45) 1.6px, transparent 2px);
+    background-size: 9px 9px;
+    -webkit-mask-image: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 70%);
+    mask-image: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 70%);
   }
+  .spot:hover::after, .spot:focus-within::after { opacity: 1; }
 
-  .section-label {
-    @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+  .underline-grad {
+    background-image: linear-gradient(90deg, hsl(var(--brand-2)), hsl(var(--primary)));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size 0.3s ease;
   }
+  .spot:hover .underline-grad, .underline-grad:hover { background-size: 100% 2px; }
 }
 
 @layer utilities {
@@ -132,3 +162,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+.marquee { animation: marquee 40s linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
